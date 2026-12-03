@@ -1,0 +1,88 @@
+<Window x:Class="Drop.Windows.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Drop" Width="900" Height="660" MinWidth="620" MinHeight="480"
+ Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}"
+ FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" SnapsToDevicePixels="True"
+ WindowStartupLocation="CenterScreen">
+ <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="28,22">
+   <DockPanel Margin="0,0,0,24">
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+     <Button Content="Свернуть в трей" Click="HideClick" Margin="0,0,8,0"/>
+     <Button x:Name="SettingsButton" Content="Настройки" Click="SettingsClick"/>
+    </StackPanel>
+    <StackPanel>
+     <TextBlock Text="DROP" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/>
+     <TextBlock Text="No cables. No cloud. Just transfer." Foreground="{StaticResource MutedBrush}"/>
+    </StackPanel>
+   </DockPanel>
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
+    <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource EdgeBrush}" BorderThickness="1" CornerRadius="18" Padding="18">
+     <StackPanel>
+      <TextBlock Text="Устройства" FontSize="20" FontWeight="SemiBold"/>
+      <TextBlock x:Name="LocalStatus" Text="Ожидание запуска…" Margin="0,10,0,8" Foreground="{StaticResource MutedBrush}"/>
+      <Grid Height="100">
+      <ListBox x:Name="Devices" SelectionChanged="PeerSelected" AutomationProperties.Name="Устройства"
+       Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}" BorderBrush="{StaticResource EdgeBrush}"
+       BorderThickness="1" DisplayMemberPath="Caption">
+       <ListBox.ItemContainerStyle>
+        <Style TargetType="ListBoxItem">
+         <Setter Property="Padding" Value="10,6"/>
+         <Setter Property="Template">
+          <Setter.Value>
+           <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="DeviceSurface" Margin="3,2" Padding="{TemplateBinding Padding}" CornerRadius="7">
+             <ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+             <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="DeviceSurface" Property="Background" Value="#233437"/></Trigger>
+             <Trigger Property="IsSelected" Value="True"><Setter TargetName="DeviceSurface" Property="Background" Value="{DynamicResource AccentTintBrush}"/><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></Trigger>
+             <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="DeviceSurface" Property="Background" Value="{DynamicResource AccentTintBrush}"/><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></Trigger>
+            </ControlTemplate.Triggers>
+           </ControlTemplate>
+          </Setter.Value>
+         </Setter>
+        </Style>
+       </ListBox.ItemContainerStyle>
+      </ListBox>
+      <TextBlock x:Name="DeviceEmpty" Text="Пока никого нет.&#10;Открой Drop на телефоне." IsHitTestVisible="False"
+       TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="8"
+       Foreground="{StaticResource MutedBrush}"/>
+      </Grid>
+      <TextBlock Text="Локальный IP телефона" Margin="0,14,0,5" Foreground="{StaticResource MutedBrush}"/>
+      <TextBox x:Name="PeerAddress" AutomationProperties.Name="Локальный IP телефона" MaxLength="15" Height="38"/>
+      <TextBlock Text="Телефон и ПК должны быть в одной сети." Margin="0,8,0,0" Foreground="{StaticResource MutedBrush}"/>
+     </StackPanel>
+    </Border>
+    <Border x:Name="DropZone" Grid.Column="2" AllowDrop="True" DragOver="ZoneDragOver" Drop="ZoneDrop"
+     Background="{StaticResource CardBrush}" BorderBrush="{StaticResource EdgeBrush}" BorderThickness="1" CornerRadius="18" Padding="24">
+     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+      <TextBlock Text="↓" HorizontalAlignment="Center" FontSize="41" Foreground="{DynamicResource AccentBrush}"/>
+      <TextBlock Text="Перетащи файлы сюда" TextAlignment="Center" FontSize="24" FontWeight="SemiBold"/>
+      <TextBlock Text="Картинки, архивы, видео и документы" TextAlignment="Center" Margin="0,8,0,16" Foreground="{StaticResource MutedBrush}"/>
+      <Button x:Name="ChooseButton" Content="Выбрать файлы" Click="ChooseClick" HorizontalAlignment="Center"
+       Background="{DynamicResource AccentBrush}" Foreground="{StaticResource WindowBrush}"/>
+     </StackPanel>
+    </Border>
+   </Grid>
+   <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource EdgeBrush}" BorderThickness="1" CornerRadius="18" Margin="0,16,0,0" Padding="18">
+    <StackPanel>
+     <DockPanel>
+      <Button x:Name="CancelButton" Content="Отменить" Click="CancelClick" DockPanel.Dock="Right" Margin="12,0,0,0" IsEnabled="False"/>
+      <StackPanel>
+       <TextBlock x:Name="TransferTitle" Text="Передач пока нет" FontWeight="SemiBold" FontSize="19" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+       <TextBlock x:Name="TransferMeta" Text="Статус и скорость появятся здесь." Margin="0,4,0,0" Foreground="{StaticResource MutedBrush}"/>
+      </StackPanel>
+     </DockPanel>
+     <TextBlock x:Name="TrustedPairingCode" Visibility="Collapsed" Margin="0,9,0,0" FontFamily="Consolas"
+      Foreground="{DynamicResource AccentBrush}" AutomationProperties.Name="Отпечаток сопряжения"
+      ToolTip="Сверь весь отпечаток, если второе устройство снова попросит подтверждение."/>
+     <ProgressBar x:Name="TransferBar" Minimum="0" Maximum="100" Height="7" Margin="0,13,0,0" Foreground="{DynamicResource AccentBrush}" Background="{StaticResource WindowBrush}"/>
+     <TextBlock x:Name="LastStatus" Text="Локальная передача • без облака" Margin="0,8,0,0" Foreground="{StaticResource MutedBrush}"/>
+    </StackPanel>
+   </Border>
+  </StackPanel>
+ </ScrollViewer>
+</Window>

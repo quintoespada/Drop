@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop · Interface concept</title>
+<style>
+:root{color-scheme:dark;--bg:#101416;--surface:#1b2224;--outline:#2d4038;--muted:#a2b2ab;--ink:#eef6f2;--mint:#73e6bd}
+*{box-sizing:border-box}body{margin:0;background:#0c1010;color:var(--ink);font:15px system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.wrap{max-width:1450px;margin:auto;padding:55px 32px}.eyebrow{font:600 11px/1.4 ui-monospace,monospace;color:var(--mint);text-transform:uppercase;letter-spacing:.20em}
+h1{font-size:clamp(44px,7vw,92px);line-height:.92;margin:14px 0 18px;letter-spacing:-.095em}
+.intro{margin:0 0 36px;color:var(--muted);font-size:18px}
+.canvas{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(285px,1fr);gap:28px;align-items:start}
+figure{margin:0}figcaption{padding:10px 0;color:var(--muted);font:600 11px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
+.app{position:relative;overflow:hidden;background:linear-gradient(140deg,#15221f 0,#101416 42%);border:1px solid var(--outline);border-radius:23px;padding:20px;min-height:539px;box-shadow:0 20px 80px #05120c50}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:24px}.brand{font-size:23px;font-weight:730;letter-spacing:-.06em}
+.mark{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:#223c32;color:var(--mint)}
+.pill{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--mint);background:#193128;border:1px solid #33594b;border-radius:99px;padding:6px 9px;font:600 10px ui-monospace,monospace}
+.dot{width:7px;height:7px;background:var(--mint);border-radius:50%}.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.icon-button{display:grid;place-items:center;background:#192022;border:1px solid var(--outline);border-radius:10px;width:35px;height:35px}
+.desktop-grid{display:grid;grid-template-columns:minmax(185px,1fr) minmax(0,1.55fr);gap:16px}
+.kicker{display:block;color:var(--muted);font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;margin:8px 0 12px}
+.device{width:100%;text-align:left;border:1px solid #30413a;border-radius:14px;background:#1a2222;display:flex;align-items:center;gap:10px;padding:12px;margin:0 0 8px}
+.device[aria-pressed=true]{background:#20362e;border-color:#4e8b73}.device:hover{border-color:#68a990}
+.device-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;background:#20342e;color:var(--mint);border-radius:11px}
+strong{display:block;font-size:14px}.sub{color:var(--muted);display:block;margin-top:4px;font-size:12px}
+.ghost{border:0;background:none;color:var(--mint);padding:10px 2px;text-align:left;font-size:12px}
+.target{display:grid;align-content:center;justify-items:center;min-height:235px;border-radius:20px;border:1px dashed #54836f;background:radial-gradient(ellipse at 50% 35%,#284137,#192623 70%);text-align:center;padding:16px}
+.symbol{display:grid;place-items:center;background:#28483b;border:1px solid #406f5b;border-radius:16px;width:56px;height:56px;color:var(--mint);margin-bottom:12px}.symbol .icon{width:27px;height:27px}
+h2{margin:0 0 5px;font-size:21px;letter-spacing:-.04em}.cta{margin-top:16px;border:0;border-radius:12px;padding:9px 16px;background:var(--mint);color:#102219;font-weight:700}
+.transfer{border-radius:15px;border:1px solid var(--outline);background:#192221;padding:13px;margin-top:15px}
+.line{display:flex;justify-content:space-between;gap:12px;align-items:center}.line>span{color:var(--mint);font-size:12px}.track{height:5px;border-radius:20px;background:#31403b;margin:10px 0}.bar{height:100%;background:var(--mint);border-radius:20px;width:64%;transition:width .18s ease}
+.tiny{font-size:11px;color:var(--muted)}
+.bottom-note{margin-top:16px;padding-top:12px;border-top:1px solid #263330}
+.phone .target{min-height:115px}.phone .device{padding:11px}.phone .app{min-height:539px}
+.panel{box-shadow:0 20px 70px #0009;border:1px solid #40705d;border-radius:19px;background:#172521;color:var(--ink);max-width:min(380px,90vw);padding:22px}.panel::backdrop{background:#030907bb}.swatches{display:flex;gap:10px;margin:8px 0 15px}.swatch{height:32px;width:32px;border:2px solid #101416;border-radius:50%;background:var(--swatch)}.swatch[aria-pressed=true]{outline:2px solid var(--swatch);outline-offset:1px}.mark,.device-icon,.pill,.symbol{background:color-mix(in srgb,var(--mint) 14%,#13201d)}.device[aria-pressed=true]{background:color-mix(in srgb,var(--mint) 15%,#172421);border-color:color-mix(in srgb,var(--mint) 52%,#172421)}.target{border-color:color-mix(in srgb,var(--mint) 55%,#192623);background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--mint) 20%,#192623),#192623 70%)}.panel label{display:block;margin:10px 0;color:var(--muted)}.panel input,.panel select{display:block;width:100%;padding:8px;margin-top:4px;color:var(--ink);background:#101416;border:1px solid var(--outline);border-radius:8px}.end{display:flex;justify-content:flex-end}
+@media(max-width:895px){.wrap{padding:40px 18px}.canvas{grid-template-columns:1fr}.phone{max-width:440px;width:100%;margin:auto}}
+@media(max-width:495px){.desktop-grid{grid-template-columns:1fr}.top{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+<svg style="display:none" aria-hidden="true">
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 3c3.1 4.7 6.3 7.3 6.3 11.1a6.3 6.3 0 1 1-12.6 0C5.7 10.3 8.9 7.7 12 3z"/><path d="M9 15.5c.4 1.4 1.4 2.2 2.7 2.4"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10 18.5h4"/></symbol>
+<symbol id="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#192022"/><circle cx="15" cy="17" r="2" fill="#192022"/></symbol>
+</svg>
+<main class="wrap">
+<div class="eyebrow">Drop / interface concept 01</div>
+<h1>Drop.</h1>
+<p class="intro">No cables. No cloud. Just transfer.</p>
+<div class="canvas">
+<figure class="desktop"><figcaption>01 · Windows</figcaption><div class="app">
+<header class="top"><span class="mark"><svg class="icon"><use href="#drop"/></svg></span><span class="brand">Drop</span><span class="pill"><span class="dot"></span>LAN ONLINE</span><button class="icon-button settings" aria-label="Settings"><svg class="icon"><use href="#settings"/></svg></button></header>
+<div class="desktop-grid">
+<section><span class="kicker">Nearby devices · 1</span>
+<button class="device" aria-pressed="true" data-peer="Android phone"><span class="device-icon"><svg class="icon"><use href="#phone"/></svg></span><span><strong>Android phone</strong><span class="sub">Ready · trusted device</span></span></button>
+<button class="ghost direct">+ Connect by IP</button></section>
+<section><span class="kicker">Send files</span>
+<div class="target"><span class="symbol"><svg class="icon"><use href="#arrow"/></svg></span><h2>Drop files here</h2><span class="sub">Send directly to Android phone</span><button class="cta simulate">Choose files</button></div></section>
+</div>
+<div class="transfer"><div class="line"><strong class="filename">cover-art.png</strong><span class="percent">64%</span></div><div class="track"><div class="bar"></div></div><div class="line tiny"><div class="transfer-detail">Sending to Android phone · 2.4 of 3.8 MB · 8 MB/s</div><button class="ghost cancel">Cancel</button></div></div>
+<div class="bottom-note tiny">Recent · demo-mix.wav · sent</div>
+</div></figure>
+<figure class="phone"><figcaption>02 · Android</figcaption><div class="app">
+<header class="top"><span class="mark"><svg class="icon"><use href="#drop"/></svg></span><span class="brand">Drop</span><span class="pill"><span class="dot"></span>LAN ONLINE</span><button class="icon-button settings" aria-label="Settings"><svg class="icon"><use href="#settings"/></svg></button></header>
+<div class="target"><h2>Send 2 files</h2><span class="sub">From Android Share · 12.4 MB</span></div>
+<span class="kicker">Choose a device · 1</span>
+<button class="device" aria-pressed="false" data-peer="Studio PC"><span class="device-icon"><svg class="icon"><use href="#pc"/></svg></span><span><strong>Studio PC</strong><span class="sub">Windows · ready</span></span></button>
+<button class="ghost direct">+ Connect by IP</button>
+<div class="transfer"><div class="line"><strong class="filename">demo-mix.wav</strong><span class="percent">Done</span></div><div class="track"><div class="bar" style="width:100%"></div></div><div class="tiny transfer-detail">Received from Studio PC</div><button class="ghost cancel" hidden>Cancel</button></div>
+</div></figure>
+</div>
+<p class="tiny">Design preview only. No files or network connections are used.</p>
+</main>
+<dialog class="panel" id="settings-dialog">
+<form method="dialog">
+<h2>Settings</h2><label>Device name<input value="Studio PC"></label><label>Receive folder<input value="Downloads / Drop"></label><div class="sub">Accent</div><div class="swatches" aria-label="Choose accent">
+<button type="button" class="swatch" data-color="#73e6bd" aria-label="Mint" style="--swatch:#73e6bd" aria-pressed="true"></button>
+<button type="button" class="swatch" data-color="#7addfc" aria-label="Cyan" style="--swatch:#7addfc" aria-pressed="false"></button>
+<button type="button" class="swatch" data-color="#bdacff" aria-label="Lilac" style="--swatch:#bdacff" aria-pressed="false"></button>
+<button type="button" class="swatch" data-color="#f4c978" aria-label="Amber" style="--swatch:#f4c978" aria-pressed="false"></button>
+<button type="button" class="swatch" data-color="#ff9fb5" aria-label="Rose" style="--swatch:#ff9fb5" aria-pressed="false"></button></div><div class="end"><button class="cta">Done</button></div>
+</form>
+</dialog>
+<dialog class="panel" id="ip-dialog">
+<form method="dialog">
+<h2>Connect by IP</h2><p class="sub">Use the address shown on the other device.</p><label>Local IP<input placeholder="192.168.1.12"></label><div class="end"><button class="cta">Done</button></div>
+</form>
+</dialog>
+<script>
+const swatches=[...document.querySelectorAll('.swatch')];
+function setAccent(color){
+  if(!swatches.some(item=>item.dataset.color===color)) return;
+  document.documentElement.style.setProperty('--mint',color);
+  for(const item of swatches) item.setAttribute('aria-pressed',String(item.dataset.color===color));
+  try{localStorage.setItem('drop.preview.accent',color);}catch{}
+}
+for(const item of swatches) item.onclick=()=>setAccent(item.dataset.color);
+try{setAccent(localStorage.getItem('drop.preview.accent'));}catch{}
+
+for(const [selector,id] of [['.settings','settings-dialog'],['.direct','ip-dialog']])
+  for(const control of document.querySelectorAll(selector)) control.onclick=()=>document.getElementById(id).showModal();
+function preview(app,file,peer){
+  clearInterval(app.timer);
+  const q=s=>app.querySelector(s), bar=q('.bar'), amount=q('.percent'), cancel=q('.cancel');
+  let progress=0;
+  q('.filename').textContent=file;
+  q('.transfer-detail').textContent='Sending to '+peer+' · demo progress';
+  cancel.hidden=false;
+  const set=()=>{bar.style.width=progress+'%';amount.textContent=progress+'%';};set();
+  app.timer=setInterval(()=>{
+    progress=Math.min(progress+8,100);set();
+    if(progress===100){clearInterval(app.timer);amount.textContent='Done';cancel.hidden=true;q('.transfer-detail').textContent='Sent to '+peer+' · preview';}
+  },180);
+}
+document.querySelector('.simulate').onclick=e=>preview(e.currentTarget.closest('.app'),'photo.png','Android phone');
+document.querySelector('.phone .device').onclick=e=>{e.currentTarget.setAttribute('aria-pressed','true');preview(e.currentTarget.closest('.app'),'demo-mix.wav','Studio PC');};
+for(const button of document.querySelectorAll('.cancel')) button.onclick=()=>{
+  const app=button.closest('.app');clearInterval(app.timer);
+  app.querySelector('.percent').textContent='Cancelled';app.querySelector('.bar').style.width='0';
+  app.querySelector('.transfer-detail').textContent='Transfer cancelled · preview';button.hidden=true;
+};
+</script>
+</html>
